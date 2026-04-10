@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/style.css" />
+    <title>Blog Post</title>
+  </head>
+
+  <body>
+    <main>
+      <h1>Welcome to My Blog</h1>
+      <p>This is a sample blog post. Stay tuned for more updates!</p>
+      <h2>Create a post</h2>
+      <form action="/add-post" method="POST">
+        <input type="text" name="title" placeholder="Enter post title" />
+        <textarea name="content" placeholder="Enter post content"></textarea>
+        <button type="submit">Submit</button>
+      </form>
+
+
+      <h2>Blog Posts</h2>
+      <% if(posts && posts.length > 0) { %>
+       <%  posts.forEach(post => { %>
+            <div class="post">
+                <h3><%= post.title %></h3>
+                <p><%= post.content %></p>
+                <form action="/delete-post" method="POST">
+                    <input type="hidden" name="id" value="<%= post.id %>" />
+                    <button type="submit">Delete</button>
+                </form>
+
+                <form action="/edit-post" method="POST">
+                    <input type="hidden" name="id" value="<%= post.id %>" />
+                    <input type="text" name="title" value="<%= post.title %>" />
+                    <textarea name="content"><%= post.content %></textarea>
+                    <button type="submit">Edit</button>
+                </form>
+            </div>
+        <% }) %>
+       <% } else { %>    
+        <p>No posts available.</p>  
+       <% } %>
+    </main>
+
+    <footer>
+      <p>Copyright © Ali Mostafa</p>
+      <p>All rights reserved. <%= new Date().getFullYear() %></p>
+    </footer>
+  </body>
+</html>
